@@ -186,9 +186,9 @@ footer .logo{font-size:17px;margin-bottom:8px}
 @keyframes drift3{50%{transform:translate(50px,-50px) scale(1.1)}}
 @property --bd{syntax:'<angle>';initial-value:0deg;inherits:false}
 .work-card::after{content:"";position:absolute;inset:0;border-radius:18px;padding:2.5px;background:conic-gradient(from var(--bd),transparent 25%,var(--accent-1),var(--accent-2),var(--accent-3),transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none;z-index:3}
-.work-card:hover::after{opacity:1;animation:bdspin 3s linear infinite}
+.work-card:hover::after,.work-card.active::after{opacity:1;animation:bdspin 3s linear infinite}
 @keyframes bdspin{to{--bd:360deg}}
-.work-card:hover{box-shadow:0 0 30px -6px rgba(176,107,255,.5),0 0 14px -4px rgba(77,214,196,.32)}
+.work-card:hover,.work-card.active{box-shadow:0 0 30px -6px rgba(176,107,255,.5),0 0 14px -4px rgba(77,214,196,.32)}
 .tw-cursor{display:inline-block;width:2px;height:1em;background:var(--accent-3);margin-left:3px;vertical-align:-2px;animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.spark{display:none}}
@@ -620,6 +620,7 @@ start();
 }catch(e){fail();}
 })();
 if(matchMedia('(hover:none)').matches){document.querySelectorAll('.gallery figure').forEach(function(f){f.addEventListener('click',function(){var was=f.classList.contains('tapped');document.querySelectorAll('.gallery figure.tapped').forEach(function(x){x.classList.remove('tapped');});if(!was)f.classList.add('tapped');});});}
+if(matchMedia('(hover:none)').matches){var wcards=[].slice.call(document.querySelectorAll('.work-card'));function wActive(){var vc=window.innerHeight/2,best=null,bd=1e9;wcards.forEach(function(c){var r=c.getBoundingClientRect();if(r.bottom<40||r.top>window.innerHeight-40)return;var cc=r.top+r.height/2,d=Math.abs(cc-vc);if(d<bd){bd=d;best=c;}});wcards.forEach(function(c){c.classList.toggle('active',c===best);});}var wt=false;window.addEventListener('scroll',function(){if(!wt){requestAnimationFrame(function(){wActive();wt=false;});wt=true;}},{passive:true});window.addEventListener('resize',wActive);wActive();}
 function showQR(which){var l=document.getElementById('qr-line'),w=document.getElementById('qr-wa');var t=which==='line'?l:w;var on=t.classList.contains('show');l.classList.remove('show');w.classList.remove('show');if(!on)t.classList.add('show');}
 function toggleGallery(){var g=document.getElementById('gallery'),b=document.getElementById('moreBtn');var exp=g.classList.toggle('expanded');if(b)b.textContent=exp?'收合照片 ↑':'看更多照片 ↓';if(!exp){var j=document.getElementById('journey');if(j)j.scrollIntoView({behavior:'smooth',block:'start'});}}
 // ===== 動態特效 =====
